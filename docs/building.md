@@ -29,7 +29,7 @@ python openwrt-iptv/build.py --archive
 APK_MKPKG=/path/to/apk sh openwrt-iptv/mkpkg.sh openwrt-iptv/build/root.tar.gz
 ```
 
-输出 `/tmp/luci-app-iptvhelper-0.4.1-r1.apk`。也提供 SDK Makefile：先生成 `build/root`，再将完整 `openwrt-iptv` 包目录放入 SDK 并编译。SDK 路径尚需独立构建验收。
+输出 `/tmp/luci-app-iptvhelper-0.4.2-r1.apk`。也提供 SDK Makefile：先生成 `build/root`，再将完整 `openwrt-iptv` 包目录放入 SDK 并编译。SDK 路径尚需独立构建验收。
 
 测试不能替代 OpenWrt 上的锁、服务生命周期、真实认证、播放和重启验收。Windows 测试对部分 Linux 能力使用模拟。
 

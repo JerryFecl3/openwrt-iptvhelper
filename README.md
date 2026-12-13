@@ -2,7 +2,7 @@
 
 IPTV 助手是一款 OpenWrt LuCI 插件，用于登录运营商 IPTV 平台、采集频道和节目单，并生成播放器可用的 M3U 播放列表与 XMLTV 节目单。配合 [rtp2httpd](https://github.com/stackia/rtp2httpd)，可在局域网内观看直播、回看节目，或直接使用网页播放器。
 
-当前版本为 `luci-app-iptvhelper 0.4.1-r1`，已在 **辽宁联通华为平台、OpenWrt 25.12 x86_64** 环境验证。其他运营商、平台和架构尚需适配与验证。
+当前版本为 `luci-app-iptvhelper 0.4.2-r1`。项目此前已在 **辽宁联通华为平台、OpenWrt 25.12 x86_64** 环境验证。其他运营商、平台和架构尚需适配与验证。
 
 ## 主要功能
 

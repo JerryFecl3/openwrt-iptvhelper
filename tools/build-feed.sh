@@ -4,16 +4,16 @@ umask 022
 cd "$(dirname "$0")/.."
 : "${SIGNING_KEY:?Set SIGNING_KEY to the private PEM file}"
 mkdir -p build/apk dist/openwrt-25.12/x86_64
-curl -fsSL --retry 3 https://dl-cdn.alpinelinux.org/alpine/edge/main/x86_64/apk-tools-static-3.0.8-r0.apk -o build/apk-tools.apk
-echo '673f1bfb22136fc42ca035321cf731a4ad0452c000928666cb39a138f0c277bf  build/apk-tools.apk' | sha256sum -c -
+curl -fsSL --retry 3 https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/apk-tools-static-3.0.12-r0.apk -o build/apk-tools.apk
+echo 'a29b3998d0c6e12203ec3dcb77c7341560ba378395c8d7b109273bd11a9d3ade  build/apk-tools.apk' | sha256sum -c -
 tar -xzf build/apk-tools.apk -C build/apk sbin/apk.static
 python3 openwrt-iptv/build.py --archive
 apk="$PWD/build/apk/sbin/apk.static"
 out="$PWD/dist/openwrt-25.12/x86_64"
 # Extract/build as root solely inside the packaging script's temporary root,
 # preserving the archive's root ownership. No package hooks are executed.
-sudo env APK_MKPKG="$apk" APK_OUTPUT="$out/luci-app-iptvhelper-0.4.1-r1.apk" sh openwrt-iptv/mkpkg.sh "$PWD/openwrt-iptv/build/root.tar.gz"
-sudo chown "$(id -u):$(id -g)" "$out/luci-app-iptvhelper-0.4.1-r1.apk"
+sudo env APK_MKPKG="$apk" APK_OUTPUT="$out/luci-app-iptvhelper-0.4.2-r1.apk" sh openwrt-iptv/mkpkg.sh "$PWD/openwrt-iptv/build/root.tar.gz"
+sudo chown "$(id -u):$(id -g)" "$out/luci-app-iptvhelper-0.4.2-r1.apk"
 openssl pkey -in "$SIGNING_KEY" -pubout -out build/derived-public.pem
 cmp keys/iptvhelper-public.pem build/derived-public.pem
 for package in "$out"/*.apk; do
