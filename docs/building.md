@@ -20,16 +20,16 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s openwrt-iptv/tests
 python -m unittest discover -s iptv-client/tests
 node openwrt-iptv/tests/readiness-render-check.cjs
-python openwrt-iptv/build.py --archive
 ```
 
-生成的 `openwrt-iptv/build/root.tar.gz` 已包含客户端模块。Linux/OpenWrt 构建环境中，使用支持 `mkpkg` 的 APK 工具：
+在 OpenWrt 25.12 SDK 根目录执行以下命令。软链接保留对相邻 iptv-client/ 的访问。
+Makefile 自动调用 build.py 准备文件，包的版本、依赖、配置保护及生命周期入口都在 Makefile 中定义。
 
 ```sh
-APK_MKPKG=/path/to/apk sh openwrt-iptv/mkpkg.sh openwrt-iptv/build/root.tar.gz
+ln -s /path/to/openwrt-iptvhelper/openwrt-iptv package/luci-app-iptvhelper
+make defconfig
+make package/luci-app-iptvhelper/compile V=s
 ```
-
-输出 `/tmp/luci-app-iptvhelper-0.4.2-r1.apk`。也提供 SDK Makefile：先生成 `build/root`，再将完整 `openwrt-iptv` 包目录放入 SDK 并编译。SDK 路径尚需独立构建验收。
 
 测试不能替代 OpenWrt 上的锁、服务生命周期、真实认证、播放和重启验收。Windows 测试对部分 Linux 能力使用模拟。
 
