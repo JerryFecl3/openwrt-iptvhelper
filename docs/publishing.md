@@ -14,5 +14,5 @@ openssl dgst -sha256 -verify /path/to/iptvhelper-public.pem -signature manifest.
 ## 维护
 
 版本定义在 `openwrt-iptv/Makefile`。合并前运行测试，手动触发工作流只构建。
-推送与元数据匹配的标签（例如 `v0.4.3-r1`）后，公共工作流会验证架构覆盖、逐包签名、
+推送与元数据匹配的标签（例如 `v0.4.3-r2`）后，公共工作流会验证架构覆盖、逐包签名、
 验签并创建 Release。更新公共工作流时同步修改两处提交号。签名私钥仅存于项目 Actions Secret。
