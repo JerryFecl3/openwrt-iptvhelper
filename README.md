@@ -2,7 +2,7 @@
 
 IPTV 助手是一款 OpenWrt LuCI 插件，用于登录运营商 IPTV 平台、采集频道和节目单，并生成播放器可用的 M3U 播放列表与 XMLTV 节目单。配合 [rtp2httpd](https://github.com/stackia/rtp2httpd)，可在局域网内观看直播、回看节目，或直接使用网页播放器。
 
-当前版本为 `luci-app-iptvhelper 0.4.3-r2`。项目此前已在 **辽宁联通华为平台、OpenWrt 25.12 x86_64** 环境验证。其他运营商、平台和架构尚需适配与验证。
+当前源码版本为 `luci-app-iptvhelper 0.5.0-r1`。项目此前已在 **辽宁联通华为平台、OpenWrt 25.12 x86_64** 环境验证。其他运营商、平台和架构尚需适配与验证。
 
 ## 主要功能
 
@@ -63,6 +63,23 @@ apk add luci-app-iptvhelper
 | `/epg.xml` | XMLTV 节目单 |
 | `/player` | rtp2httpd 网页播放器 |
 | `/status` | rtp2httpd 转发状态 |
+
+## 服务管理（0.5.0 起）
+
+对外只使用 `/etc/init.d/iptvhelper`。从 0.4.x 升级后，请将外部脚本中使用的旧服务名改为 `iptvhelper`。原有配置、数据库和播放列表继续保留。
+
+| 操作 | 效果 |
+|---|---|
+| `enable` / `disable` | 同步 UCI 的 `service_enabled` 和开机启动链接，保持当前进程状态 |
+| `start` / `stop` | 启动或停止业务，保留开机设置。停止时清理助手维护的路由 |
+| `restart` / `reload` | 重启业务，或仅在运行中刷新策略并重载应用 |
+| `enabled` / `running` | 分别查询开机链接和当前两个常驻进程的状态 |
+
+LuCI 总开关同时操作开机设置和运行状态。自动采集选项 `enabled` 单独保存。安装、升级和固件首次启动时按 UCI 恢复开机设置。手工更改开机设置应使用服务命令，避免仅修改 UCI 导致启动链接缺失。
+
+已启用时，S19 先建立专用路由表的兜底路由。能确定安全的 IPTV 设备时，同时安装出接口保护规则。procd 独立监管 `policy` 和 `app` 两个 Python 进程，服务启动不等待 DHCP。专网及路由就绪后再运行 `relay` 实例。可通过 `ubus call iptvhelper status` 分别检查 `service_enabled`、`running`、`readiness` 和 `media_running`。
+
+使用 RouterHA 时，在服务控制中仅添加 `iptvhelper`，切主选择“启用并启动”，切备选择“禁用并停止”。IPTV 网络接口仍由接口控制管理。不需要同时控制上游的 `rtp2httpd`。异常断电后会沿用上次持久化状态，原主机可能先于 HA 选举启动助手。
 
 ## 使用说明
 
